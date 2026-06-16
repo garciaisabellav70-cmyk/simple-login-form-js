@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple-Login-Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+        }
+
+        .login-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 300px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+
+        <input type="email" id="email" placeholder="Enter your email" />
+
+        <input type="password" id="password" placeholder="Enter your password" />
+
+        <button id="login-btn"> Login </button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const emailInput = document.querySelector("#email");
+        const passwordInput = document.querySelector("#password");
+        const loginButton = document.querySelector("#login-btn");
+        const message = document.querySelector("#message");
+
+        function validateLogin() {
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            if (email === "" || password === "") {
+                message.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            message.textContent = "Login successful!";
+        }
+
+        loginButton.addEventListener("click", validateLogin);
+    </script>
+</body>
+
+</html>
